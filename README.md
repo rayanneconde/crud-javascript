@@ -1,2 +1,2 @@
 # crud-javascript
-Sistema de gerenciamento de itens
+Sistema de controle de itens desenvolvido com JavaScript puro.
