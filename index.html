@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,19 +11,35 @@
 
     <h1>Sistema de Controle de Itens</h1>
 
-    <h2>Menu Principal</h2>
+    <h2>Adicionar item</h2>
 
-    <button onclick="adicionarItem()">1 - Adicionar item</button>
-    <button onclick="mostrarItens()">2 - Mostrar itens</button>
-    <button onclick="atualizarItem()">3 - Atualizar item</button>
-    <button onclick="menuRemoverItem()">4 - Remover item</button>
-    <button onclick="sair()">5 - Sair</button>
+    <input type="text" id="nomeItem" placeholder="Digite o nome do item">
+    <button onclick="adicionarItem()">Adicionar</button>
+
+    <h2>Consultar item específico</h2>
+
+    <input type="number" id="indiceConsulta" placeholder="Digite o índice">
+    <button onclick="consultarItem()">Consultar</button>
+
+    <p id="resultadoConsulta"></p>
 
     <h2>Itens cadastrados</h2>
 
+    <p id="mensagem"></p>
+
     <ul id="listaItens"></ul>
+
+    <h2>Remover itens</h2>
+
+    <button onclick="removerPrimeiro()">Remover primeiro</button>
+    <button onclick="removerUltimo()">Remover último</button>
+
+    <h2>Encerrar</h2>
+
+    <button onclick="sair()">Sair</button>
 
     <script src="script.js"></script>
 
 </body>
 </html>
+
