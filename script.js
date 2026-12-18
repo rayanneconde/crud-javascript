@@ -5,155 +5,148 @@ let sistemaAtivo = true;
 // CREATE - Adicionar item
 function adicionarItem() {
 
-    const nome = prompt("Digite o nome do item:");
+    if (!sistemaAtivo) return;
 
-    if (nome === null || nome.trim() === "") {
-        alert("Nome inválido!");
+    const campo = document.getElementById("nomeItem");
+    const nome = campo.value.trim();
+
+    if (nome === "") {
+        alert("Digite um nome para o item!");
         return;
     }
 
-    itens.push(nome.trim());
+    itens.push(nome);
 
-    alert("Item adicionado com sucesso!");
+    campo.value = "";
 
-    mostrarItens();
+    atualizarLista();
+
 }
 
-// READ - Mostrar itens
-function mostrarItens() {
+// READ - Mostrar todos os itens
+function atualizarLista() {
 
     const lista = document.getElementById("listaItens");
+    const mensagem = document.getElementById("mensagem");
 
     lista.innerHTML = "";
 
     if (itens.length === 0) {
-        lista.innerHTML = "<li>Nenhum item cadastrado.</li>";
+        mensagem.textContent = "Nenhum item cadastrado.";
         return;
     }
 
-    const opcao = prompt(
-        "1 - Mostrar todos os itens\n" +
-        "2 - Mostrar item específico"
-    );
+    mensagem.textContent = "Total de itens: " + itens.length;
 
-    if (opcao === "1") {
+    itens.forEach(function(item, indice) {
 
-        itens.forEach(function(item, indice) {
+        const elemento = document.createElement("li");
 
-            const elemento = document.createElement("li");
+        elemento.textContent = indice + " - " + item + " ";
 
-            elemento.textContent = indice + " - " + item;
+        // Atualizar item
+        const botaoEditar = document.createElement("button");
 
-            lista.appendChild(elemento);
+        botaoEditar.textContent = "Editar";
 
-        });
+        botaoEditar.onclick = function() {
+            atualizarItem(indice);
+        };
 
-    } else if (opcao === "2") {
+        // Remover item específico
+        const botaoExcluir = document.createElement("button");
 
-        const indice = Number(prompt("Digite o índice do item:"));
+        botaoExcluir.textContent = "Excluir";
 
-        if (Number.isInteger(indice) && indice >= 0 && indice < itens.length) {
+        botaoExcluir.onclick = function() {
+            removerItem(indice);
+        };
 
-            alert("Item encontrado: " + itens[indice]);
+        elemento.appendChild(botaoEditar);
+        elemento.appendChild(botaoExcluir);
 
-        } else {
-            alert("Índice inválido!");
-        }
+        lista.appendChild(elemento);
 
-    } else if (opcao !== null) {
-        alert("Opção inválida!");
+    });
+
+}
+
+// READ - Consultar item específico
+function consultarItem() {
+
+    const campo = document.getElementById("indiceConsulta");
+    const resultado = document.getElementById("resultadoConsulta");
+
+    const indice = Number(campo.value);
+
+    if (campo.value.trim() === "" ||
+        !Number.isInteger(indice) ||
+        indice < 0 ||
+        indice >= itens.length) {
+
+        resultado.textContent = "Índice inválido ou item inexistente.";
+        return;
     }
+
+    resultado.textContent = "Item encontrado: " + itens[indice];
+
 }
 
 // UPDATE - Atualizar item
-function atualizarItem() {
+function atualizarItem(indice) {
+
+    if (!sistemaAtivo) return;
+
+    const novoNome = prompt("Digite o novo nome do item:");
+
+    if (novoNome === null || novoNome.trim() === "") {
+        return;
+    }
+
+    itens[indice] = novoNome.trim();
+
+    atualizarLista();
+
+}
+
+// DELETE - Remover item específico
+function removerItem(indice) {
+
+    if (!confirm("Deseja remover " + itens[indice] + "?")) {
+        return;
+    }
+
+    itens.splice(indice, 1);
+
+    atualizarLista();
+
+}
+
+// DELETE - Remover primeiro item
+function removerPrimeiro() {
 
     if (itens.length === 0) {
         alert("Não existem itens cadastrados.");
         return;
     }
 
-    const indice = Number(prompt("Digite o índice do item que deseja atualizar:"));
+    itens.shift();
 
-    if (!Number.isInteger(indice) || indice < 0 || indice >= itens.length) {
-        alert("Índice inválido!");
-        return;
-    }
+    atualizarLista();
 
-    const novoNome = prompt("Digite o novo nome do item:");
-
-    if (novoNome === null || novoNome.trim() === "") {
-        alert("Nome inválido!");
-        return;
-    }
-
-    itens[indice] = novoNome.trim();
-
-    alert("Item atualizado com sucesso!");
-
-    mostrarLista();
 }
 
-// DELETE - Remover item
-function menuRemoverItem() {
+// DELETE - Remover último item
+function removerUltimo() {
 
     if (itens.length === 0) {
-        alert("Não existem itens para remover.");
+        alert("Não existem itens cadastrados.");
         return;
     }
 
-    const opcao = prompt(
-        "Escolha como deseja remover:\n" +
-        "1 - Remover primeiro item\n" +
-        "2 - Remover último item\n" +
-        "3 - Remover item específico"
-    );
+    itens.pop();
 
-    if (opcao === "1") {
-
-        itens.shift();
-
-    } else if (opcao === "2") {
-
-        itens.pop();
-
-    } else if (opcao === "3") {
-
-        const indice = Number(prompt("Digite o índice do item:"));
-
-        if (!Number.isInteger(indice) || indice < 0 || indice >= itens.length) {
-            alert("Índice inválido!");
-            return;
-        }
-
-        itens.splice(indice, 1);
-
-    } else {
-        alert("Opção inválida!");
-        return;
-    }
-
-    alert("Item removido com sucesso!");
-
-    mostrarLista();
-}
-
-// Atualizar a lista na página
-function mostrarLista() {
-
-    const lista = document.getElementById("listaItens");
-
-    lista.innerHTML = "";
-
-    itens.forEach(function(item, indice) {
-
-        const elemento = document.createElement("li");
-
-        elemento.textContent = indice + " - " + item;
-
-        lista.appendChild(elemento);
-
-    });
+    atualizarLista();
 
 }
 
@@ -162,8 +155,9 @@ function sair() {
 
     sistemaAtivo = false;
 
-    alert("Sistema encerrado!");
-
     document.body.innerHTML = "<h1>Sistema encerrado!</h1>";
 
 }
+
+// Inicializar a lista
+atualizarLista();
